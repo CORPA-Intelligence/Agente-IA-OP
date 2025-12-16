@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CORPA AI | Agentes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #e2e8f0; }
+        .glass { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .btn-primary { background: linear-gradient(135deg, #6366f1, #8b5cf6); transition: all 0.3s ease; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4">
+
+    <!-- Header -->
+    <header class="w-full max-w-4xl flex justify-between items-center mb-12">
+        <h1 class="text-3xl font-bold tracking-tight text-white">CORPA <span class="text-indigo-400">AI AGENTS</span></h1>
+        <div class="text-sm text-slate-400">Ecosistema de Inteligencia</div>
+    </header>
+
+    <!-- Main Grid -->
+    <main class="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-8">
+        
+        <!-- Agente OP Card -->
+        <div class="glass p-8 rounded-2xl shadow-xl flex flex-col justify-between">
+            <div>
+                <div class="flex items-center space-x-3 mb-4">
+                    <div class="p-2 bg-indigo-500/20 rounded-lg text-indigo-400">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                    </div>
+                    <h2 class="text-2xl font-semibold text-white">Generador de OPs</h2>
+                </div>
+                <p class="text-slate-400 mb-6">Genera automáticamente documentos Word de Órdenes de Proyecto a partir de la base de datos maestra.</p>
+                
+                <!-- Formulario -->
+                <form id="form-op" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-500 uppercase mb-1">Número de Proyecto</label>
+                        <input type="text" id="num_proyecto" placeholder="Ej: 4827" 
+                            class="w-full bg-slate-800/50 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition">
+                    </div>
+                    <button type="submit" class="btn-primary w-full py-3 rounded-lg font-medium text-white shadow-lg">
+                        Generar Documento
+                    </button>
+                </form>
+
+                <!-- Status -->
+                <div id="status-area" class="mt-6 hidden">
+                    <div class="p-4 rounded-lg bg-slate-800/80 border border-slate-700">
+                        <p id="status-text" class="text-sm text-slate-300 mb-2">Procesando...</p>
+                        <a id="download-link" href="#" class="hidden items-center justify-center text-sm font-semibold text-emerald-400 hover:text-emerald-300">
+                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                            Descargar Archivo
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Placeholder para futuros agentes -->
+        <div class="glass p-8 rounded-2xl border-dashed border-2 border-slate-700 flex flex-col items-center justify-center text-center opacity-50 hover:opacity-100 transition duration-300 cursor-default">
+            <div class="p-4 bg-slate-800 rounded-full mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                </svg>
+            </div>
+            <h3 class="text-xl font-medium text-slate-300">Próximo Agente</h3>
+            <p class="text-sm text-slate-500 mt-2">Espacio reservado para nuevas integraciones</p>
+        </div>
+
+    </main>
+
+    <script>
+        document.getElementById('form-op').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const input = document.getElementById('num_proyecto');
+            const statusArea = document.getElementById('status-area');
+            const statusText = document.getElementById('status-text');
+            const downloadLink = document.getElementById('download-link');
+
+            // UI Loading state
+            btn.disabled = true;
+            btn.innerHTML = '<span class="animate-pulse">Generando...</span>';
+            statusArea.classList.remove('hidden');
+            downloadLink.classList.add('hidden');
+            statusText.innerHTML = 'Consultando base de datos y generando documento...';
+            statusText.className = 'text-sm text-slate-300 mb-2 animate-pulse';
+
+            try {
+                const formData = new FormData();
+                formData.append('numero_proyecto', input.value);
+
+                const response = await fetch('/api/agente-op/generar', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                btn.disabled = false;
+                btn.innerHTML = 'Generar Documento';
+
+                if (data.success) {
+                    statusText.innerHTML = '✅ ' + data.msg;
+                    statusText.className = 'text-sm text-emerald-400 mb-2';
+                    downloadLink.href = data.download_url;
+                    downloadLink.classList.remove('hidden');
+                    downloadLink.classList.add('flex');
+                } else {
+                    statusText.innerHTML = '❌ Error: ' + (data.error || 'Desconocido');
+                    statusText.className = 'text-sm text-red-400 mb-2';
+                }
+
+            } catch (err) {
+                console.error(err);
+                btn.disabled = false;
+                btn.innerHTML = 'Generar Documento';
+                statusText.innerHTML = '❌ Error de conexión con el servidor.';
+                statusText.className = 'text-sm text-red-400 mb-2';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.env
+venv/
+.vscode/
+# Carpetas de salida (no subir los documentos generados)
+Resultados/
+OP_Generadas/
+app/static/descargas/*
+!app/static/descargas/.keep
+# Archivos de prueba antiguos (opcional, los dejo fuera para limpiar)
+datos_ejemplo.xlsx
+plantilla_ejemplo.docx

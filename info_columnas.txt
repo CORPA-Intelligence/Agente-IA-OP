@@ -1,0 +1,35 @@
+Columnas detectadas:
+- Marca temporal
+- N° Proyecto (sin espacios, usar "-" si corresponde)
+- Ola
+- Nombre Estudio
+- Cliente
+- Director de Estudio
+- Analista del proyecto
+- Fecha inicio campo
+- Fecha término campo
+- País
+- Sexo
+- Rango Edad
+- GSE (Chile - equivalencia de otro país la realiza operaciones)
+- Filtro adicional (producto consumido, marcas, zonas, otros)
+- Metodología (Seleccionar la más similar)
+- Levantamiento de información [Locación Central]
+- Levantamiento de información [Encuesta]
+- Levantamiento de información [Hogares]
+- Levantamiento de información [Entrevista en Profundidad]
+- Levantamiento de información [Cliente incógnito]
+- Detalle de Cuotas
+- Detalle / Consideraciones del trabajo de campo
+- Presupuesto total del estudio (CLC - bruto)
+- Comentario adicional
+- Dirección de correo electrónico
+- Puntuación
+- IR (%) estimada
+- LOI (minutos)
+- Cuestionario (word o PDF)
+- Término estudio / presentación
+- Programador
+- La compra de productos
+- Detalle compra productos  (marca, formato, cantidad) y códigos  muestra
+- Imágenes de referencia
